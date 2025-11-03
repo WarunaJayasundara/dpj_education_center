@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3 class="section-title">Enroll Now</h3>
+
+<div class="enroll-card">
+  <form id="enrollForm" onsubmit="event.preventDefault(); alert('Enrollment details captured (Demo).');">
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">Student Full Name</label>
+        <input id="en_name" type="text" class="form-control" placeholder="e.g. Kasun Perera" required>
+      </div>
+
+      <div class="col-md-3">
+        <label class="form-label fw-semibold">Grade</label>
+        <input id="en_grade" type="text" class="form-control" placeholder="e.g. 10" required>
+      </div>
+
+      <div class="col-md-3">
+        <label class="form-label fw-semibold">Parent Contact</label>
+        <input id="en_phone" type="text" class="form-control" placeholder="07XXXXXXXX" required>
+      </div>
+    </div>
+
+    <div class="mt-4">
+      <label class="form-label fw-semibold d-block mb-2">Select Subjects</label>
+
+      <!-- Subject tiles -->
+      <div class="row g-3 subject-tiles">
+        {% for s in SUBJECTS %}
+        <div class="col-6 col-md-4 col-lg-3">
+          <button type="button"
+                  class="subject-tile"
+                  data-subject="{{ s.name }}"
+                  aria-pressed="false">
+            <span class="subject-tile-text">{{ s.name }}</span>
+            <span class="subject-tile-check" aria-hidden="true">✓</span>
+          </button>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="mt-4">
+      <label class="form-label fw-semibold">Notes (Optional)</label>
+      <textarea id="en_note" class="form-control" rows="3" placeholder="Anything we should know?"></textarea>
+    </div>
+
+    <div class="d-grid gap-2 mt-4">
+      <button class="submit-btn" type="submit">Submit (Demo)</button>
+      <button class="whatsapp-btn" type="button" id="enWaBtn">WhatsApp Enrollment</button>
+    </div>
+  </form>
+</div>
+
+<!-- Page-only JS -->
+<script>
+  // Toggle tile selection
+  document.querySelectorAll('.subject-tile').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const active = btn.classList.toggle('active');
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  });
+
+  // WhatsApp prefill
+  document.getElementById('enWaBtn').addEventListener('click', () => {
+    const name  = (document.getElementById('en_name').value || '').trim();
+    const grade = (document.getElementById('en_grade').value || '').trim();
+    const phone = (document.getElementById('en_phone').value || '').trim();
+    const note  = (document.getElementById('en_note').value || '').trim();
+
+    const subs = [...document.querySelectorAll('.subject-tile.active')]
+      .map(b => b.dataset.subject)
+      .join(', ');
+
+    const msg =
+      `Enrollment Request - DPJ Education Center\n\n` +
+      `Student: ${name}\n` +
+      `Grade: ${grade}\n` +
+      `Parent Contact: ${phone}\n` +
+      `Subjects: ${subs}\n` +
+      (note ? `Notes: ${note}\n` : '');
+
+    const url = `https://wa.me/{{ CONTACT.phone_wa }}?text=${encodeURIComponent(msg)}`;
+    window.open(url, '_blank');
+  });
+</script>
+
+{% endblock %}

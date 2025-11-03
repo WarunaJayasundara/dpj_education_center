@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container my-5">
+  <h3 class="section-title">{{ subject['name_' + lang] }}</h3>
+
+  <div class="teacher-grid">
+    {% for t in subject.teachers %}
+    <a href="{{ url_for('teacher_page', slug=t.slug) }}" class="teacher-card">
+      <div class="teacher-card-img-wrap">
+        <img class="teacher-card-img" src="{{ url_for('static', filename='img/teachers/' + t.photo) }}" alt="">
+      </div>
+      <div class="teacher-card-name">
+        {{ t['name_' + lang] }}
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div id="heroCarousel" class="carousel slide hero" data-bs-ride="carousel" data-bs-interval="4500">
+  <div class="carousel-inner">
+    {% for img in ['slide1.jpg','slide2.jpg','slide3.jpg'] %}
+    <div class="carousel-item {% if loop.first %}active{% endif %}">
+      <div class="hero-bg" style="background-image:url('{{ url_for('static', filename='img/hero/' + img) }}')"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h1 class="hero-title">{{ 'Excellence. Discipline. Achievement.' if lang=='en' else 'අධිෂ්ඨානය. කැපවීම. විශිෂ්ටතම ප්‍රතිඵල.' }}</h1>
+        <p class="hero-sub">
+          {{ 'We help students build confidence and strong study habits.' if lang=='en' else 'ඔබේ දරුවාට නිවැරදි මඟ පෙන්වීම අපෙන්.' }}
+        </p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+
+<!-- BENEFITS -->
+<div class="container">
+  <h3 class="section-title">{{ 'Why Students Choose DPJ' if lang=='en' else 'ඇයි DPJ තෝරාගතයුත්තේ' }}</h3>
+  <div class="benefit-wrap">
+    <div class="benefit-item"><strong>{{ 'Strong Academic Discipline' if lang=='en' else 'දැඩි අධ්‍යාපන පද්ධතිය' }}</strong></div>
+    <div class="benefit-item"><strong>{{ 'Exam Strategy & Guidance' if lang=='en' else 'විභාග මඟපෙන්වීම' }}</strong></div>
+    <div class="benefit-item"><strong>{{ 'Friendly Learning Environment' if lang=='en' else 'සුහදශීලී පරිසරය' }}</strong></div>
+    <div class="benefit-item"><strong>{{ 'Experienced Teachers' if lang=='en' else 'නියතු ගුරු මණ්ඩලය' }}</strong></div>
+  </div>
+</div>
+
+<div class="container">
+  <h3 class="section-title">{{ 'Our Goals' if lang=='en' else 'අපගේ අරමුණු' }}</h3>
+  <div class="achievements">
+    <div class="achievement-card"><h2>100%</h2><p>{{ 'Clear explanations' if lang=='en' else 'සාර්ථක ප්‍රතිඵල' }}</p></div>
+    <div class="achievement-card"><h2>Focused</h2><p>{{ 'Individual attention' if lang=='en' else 'තනි පුද්ගල සහ මඟපෙන්වීම' }}</p></div>
+    <div class="achievement-card"><h2>SMART</h2><p>{{ 'Motivational and confident learning' if lang=='en' else 'SMART ඉගෙනුම් ක්‍රම ඔස්සේ විශ්වාසය ගොඩනැංවීම' }}</p></div>
+    <div class="achievement-card"><h2>Top</h2><p>{{ 'Result-focused teaching approach' if lang=='en' else 'ඉහළ ලකුණු' }}</p></div>
+  </div>
+</div>
+
+
+<!-- HOME GALLERY -->
+<div class="container my-5 home-gallery">
+  <h3 class="section-title">
+    {{ 'The Ideal Environment for Focused Study.' if lang=='en' else 'ඉලක්කගත අධ්‍යයනයට සුදුසුම පරිසරය' }}
+  </h3>
+
+  <div id="HOME_SCROLL" class="gallery-scroll">
+    {% for img in gallery_images %}
+    <a href="{{ url_for('static', filename='img/gallery/' + img) }}"
+       data-lightbox="home-gallery" data-title="DPJ Gallery">
+      <img src="{{ url_for('static', filename='img/gallery/' + img) }}" class="gallery-photo" alt="Gallery Image">
+    </a>
+    {% endfor %}
+  </div>
+
+  <!-- Scroll Buttons -->
+  <div class="gallery-nav">
+    <button class="gallery-btn" onclick="scrollGallery('#HOME_SCROLL', -320)">‹</button>
+    <button class="gallery-btn" onclick="scrollGallery('#HOME_SCROLL', 320)">›</button>
+  </div>
+</div>
+
+
+
+
+
+{% endblock %}

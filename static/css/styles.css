@@ -1,0 +1,1066 @@
+/* =======================================================================
+   DPJ THEME — PREMIUM YELLOW PALETTE (Bootstrap Navbar - A)
+   - Yellow is primary
+   - Matching orange/crimson accents
+   - Navbar shake fixed
+   - Mobile menu slides from RIGHT (drawer)
+   - All sections preserved (hero, benefits, achievements, etc.)
+   - Carefully tuned contrasts + hover states
+   - Subject hover color, dropdown on hover, dropdown readability
+   - Brand font smaller on mobile, smooth animations
+   - Home gallery + Teacher gallery (no crop/stretch)
+   - Lightbox polish, optional arrows, accessibility, utilities
+   - NO-GAP: hero & teacher cover touch navbar (top pulled up)
+   ======================================================================= */
+
+/* =======================================================================
+   0) DESIGN TOKENS
+   ======================================================================= */
+:root {
+  /* Brand */
+  --yellow-main: #F4B400;     /* Primary brand yellow */
+  --yellow-600: #E4A300;
+  --yellow-light: #F9C600;    /* Lighter highlight yellow */
+  --bg-soft: #FFF4D7;         /* Warm soft background */
+
+  --orange-accent: #F65F43;   /* CTA / badges */
+  --red-main: #B8093F;        /* Crimson for headings / callouts */
+  --red-deep: #7A003C;        /* Deep wine */
+
+  /* Text & Base */
+  --text-main: #1A1A1A;
+  --text-dim: #4a4a4a;
+  --white: #FFFFFF;
+
+  /* Glows / Ghosts */
+  --ghost-yellow: rgba(249, 198, 0, 0.22);
+  --ghost-red: rgba(184, 9, 63, 0.16);
+
+  /* Glass */
+  --glass-bg: rgba(255, 255, 255, 0.58);
+  --glass-strong: rgba(255, 255, 255, 0.74);
+  --glass-blur: blur(8px);
+
+  /* Layout */
+  --nav-height: 84px;
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 32px;
+  --shadow-soft: 0 8px 32px var(--ghost-red);
+  --shadow-strong: 0 16px 48px var(--ghost-red);
+
+  /* Motion */
+  --t-fast: .18s ease;
+  --t-med: .28s ease;
+  --t-slow: .42s ease;
+
+  /* Z */
+  --z-nav: 1000;
+  --z-drawer: 1001;
+  --z-hero: 1;
+  --z-hero-content: 2;
+}
+
+/* =======================================================================
+   1) GLOBAL / RESET / BASE
+   ======================================================================= */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Manrope", "Noto Sans Sinhala", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: var(--bg-soft);
+  color: var(--text-main);
+  line-height: 1.7;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: .01em;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a {
+  color: var(--red-main);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color var(--t-fast), text-shadow var(--t-fast);
+}
+a:hover, a:focus {
+  color: var(--yellow-main);
+  text-shadow: 0 2px 8px var(--ghost-yellow);
+  outline: none;
+}
+
+.section { padding: clamp(24px, 4vw, 48px) 0; }
+
+.container-elevated {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border-radius: var(--radius-lg);
+  border: 1.5px solid var(--ghost-yellow);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Remove default gaps from common wrappers if used */
+main, .content, .content-wrapper, .page, .page-wrapper {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* =======================================================================
+   2) NAVBAR (Sticky + Drawer on Mobile)
+   ======================================================================= */
+.main-nav {
+  position: sticky;
+  top: 0; left: 0; right: 0;
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  background: linear-gradient(90deg, var(--red-main) 60%, var(--yellow-main) 100%);
+  border-bottom: none;
+  box-shadow: 0 4px 18px rgba(0,0,0,.25);
+  z-index: var(--z-nav);
+  transition: var(--t-med);
+}
+.main-nav.navbar-scrolled {
+  background: linear-gradient(90deg, var(--red-main) 60%, var(--yellow-main) 100%);
+  box-shadow: 0 6px 28px rgba(0,0,0,.30);
+}
+
+.navbar-brand {
+  font-weight: 900;
+  font-size: 1.3rem;
+  color: var(--white) !important;
+  letter-spacing: .2px;
+  text-shadow: 0 1px 8px var(--ghost-yellow);
+  display: flex; align-items: center; gap: 10px;
+}
+.navbar-brand img { height: 44px; width: auto; border-radius: 8px; }
+
+.nav-link {
+  color: var(--white) !important;
+  font-weight: 700;
+  padding: 8px 14px;
+  margin-left: 22px;
+  border-radius: 8px;
+  transition: background var(--t-fast), color var(--t-fast);
+}
+.nav-link:hover, .nav-link:focus {
+  background: var(--ghost-yellow);
+  color: var(--red-main) !important;
+  outline: none;
+}
+
+.navbar-toggler {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  padding: 8px 10px;
+}
+.navbar-toggler-icon { filter: brightness(0.2); }
+
+/* Dropdowns (readable, hover-open on desktop) */
+.dropdown-menu {
+  background: #fff;
+  border: 2px solid var(--yellow-main);
+  border-radius: 14px;
+  padding: 10px;
+  box-shadow: 0 14px 32px rgba(0,0,0,.22);
+  transform-origin: top;
+  transition: opacity .18s ease, transform .18s ease, visibility .18s ease;
+}
+.dropdown-item {
+  font-weight: 700;
+  color: var(--text-main);
+  border-radius: 8px;
+  transition: background var(--t-fast), color var(--t-fast);
+}
+.dropdown-item:hover, .dropdown-item:focus {
+  background: var(--yellow-main);
+  color: var(--white);
+}
+
+/* Hover open on desktop */
+@media (min-width: 992px) {
+  .dropdown-menu { display: block; opacity: 0; visibility: hidden; transform: translateY(6px); }
+  .nav-item.dropdown:hover > .dropdown-menu,
+  .nav-item.dropdown:focus-within > .dropdown-menu {
+    opacity: 1; visibility: visible; transform: translateY(0);
+  }
+}
+
+/* Mobile drawer (right) */
+@media (max-width: 991.98px) {
+  .navbar-collapse {
+    position: fixed !important;
+    top: 0; right: 0;
+    height: 100vh !important;
+    width: min(90%, 380px);
+    background: var(--white);
+    padding: 72px 24px 28px 24px;
+    box-shadow: -6px 0 22px rgba(0,0,0,.18);
+    overflow-y: auto;
+    border-left: 2px solid var(--yellow-main);
+    z-index: var(--z-drawer);
+  }
+  .navbar-collapse.collapse { display: block !important; transform: translateX(100%); transition: transform var(--t-slow); }
+  .navbar-collapse.collapsing { height: 100vh !important; width: min(90%, 380px); transform: translateX(100%); transition: transform var(--t-slow); }
+  .navbar-collapse.show { transform: translateX(0); }
+  .navbar-nav .nav-link { margin: 6px 0; padding: 12px 14px; border-radius: 10px; color: var(--text-main) !important; }
+}
+
+/* Desktop reset */
+@media (min-width: 992px) {
+  .navbar-collapse {
+    position: static !important;
+    height: auto !important;
+    width: auto !important;
+    transform: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border-left: none !important;
+  }
+}
+
+/* =======================================================================
+   3) HERO (Carousel backdrop) — NO GAP
+   ======================================================================= */
+.hero {
+  position: relative;
+  overflow: hidden;
+  margin-top: 0 !important;
+  min-height: 70vh;
+  background: linear-gradient(120deg, var(--bg-soft) 60%, var(--yellow-light) 100%);
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+  box-shadow: var(--shadow-soft);
+  /* Pull hero up so it touches sticky navbar */
+  top: calc(-1 * var(--nav-height));
+  z-index: var(--z-hero);
+}
+
+#heroCarousel { margin-top: 0 !important; padding-top: 0 !important; }
+
+.hero .carousel-inner { height: 80vh; }
+.hero .carousel-item { height: 100%; }
+
+.hero-bg {
+  position: absolute; inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: brightness(.62);
+}
+
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(120deg, rgba(249,198,0,.18), rgba(184,9,63,.10));
+}
+
+.hero-content {
+  position: relative;
+  z-index: var(--z-hero-content);
+  top: 50%; transform: translateY(-50%);
+  color: var(--white);
+  text-align: center;
+  width: min(92vw, 980px);
+  margin: 0 auto;
+  padding: 0 12px;
+}
+
+.hero-title {
+  font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+  font-weight: 900;
+  letter-spacing: .3px;
+  color: var(--white);
+  text-shadow: 0 2px 12px var(--ghost-yellow);
+}
+.hero-sub {
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  color: var(--white);
+  margin-top: 12px;
+  font-weight: 600;
+  text-shadow: 0 2px 8px rgba(0,0,0,.35);
+}
+
+/* Adjust heights on tablets/phones */
+@media (max-width: 1199.98px) {
+  .hero .carousel-inner { height: 72vh; }
+}
+@media (max-width: 991.98px) {
+  .hero { min-height: 62vh; }
+  .hero .carousel-inner { height: 64vh; }
+}
+@media (max-width: 575.98px) {
+  .hero .carousel-inner { height: 56vh; }
+}
+
+/* =======================================================================
+   4) SECTION TITLES
+   ======================================================================= */
+.section-title {
+  text-align: center;
+  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+  font-weight: 900;
+  margin: 40px auto 24px;
+  color: var(--red-main);
+  position: relative;
+  display: inline-block;
+  left: 50%; transform: translateX(-50%);
+  padding-bottom: 12px;
+  letter-spacing: 0.02em;
+}
+.section-title::after {
+  content: "";
+  position: absolute; left: 50%; transform: translateX(-50%);
+  bottom: -12px;
+  width: 120px; height: 5px; border-radius: 10px;
+  background: linear-gradient(90deg, var(--yellow-main), var(--red-main));
+  box-shadow: 0 2px 8px var(--ghost-yellow);
+}
+
+/* =======================================================================
+   5) BENEFITS GRID
+   ======================================================================= */
+.benefit-wrap {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 28px;
+  margin-bottom: 60px;
+}
+.benefit-item {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  padding: 28px 22px;
+  border-radius: var(--radius-lg);
+  border: 1.5px solid var(--ghost-yellow);
+  box-shadow: var(--shadow-soft);
+  transition: transform var(--t-med), border-color var(--t-fast), box-shadow var(--t-med);
+  position: relative;
+  overflow: hidden;
+  font-weight: 700;
+  color: var(--text-main);
+}
+.benefit-item::before {
+  content: "";
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(120deg, var(--ghost-yellow), transparent 55%),
+    radial-gradient(60% 80% at 110% -10%, var(--ghost-red), transparent 60%);
+  pointer-events: none;
+}
+.benefit-item:hover, .benefit-item:focus {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: var(--shadow-strong);
+  border-color: var(--yellow-main);
+  outline: none;
+}
+
+/* =======================================================================
+   6) ACHIEVEMENTS GRID
+   ======================================================================= */
+.achievements {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 32px;
+  margin-bottom: 70px;
+}
+.achievement-card {
+  position: relative;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  padding: 32px 18px;
+  border-radius: var(--radius-lg);
+  text-align: center;
+  border: 1.5px solid var(--ghost-yellow);
+  background:
+    radial-gradient(80% 100% at 110% -20%, var(--ghost-red), transparent 55%),
+    radial-gradient(90% 90% at -10% 120%, var(--ghost-yellow), transparent 50%),
+    var(--glass-bg);
+  box-shadow: var(--shadow-soft);
+  transition: box-shadow var(--t-fast), transform var(--t-fast);
+}
+.achievement-card h2 {
+  font-weight: 900;
+  font-size: 2.4rem;
+  margin-bottom: 8px;
+  background: linear-gradient(90deg, var(--yellow-main), var(--red-main));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.achievement-card::after {
+  content: "★";
+  position: absolute;
+  top: 14px; right: 16px;
+  font-size: 1.3rem;
+  color: var(--yellow-main);
+  text-shadow: 0 2px 8px var(--ghost-yellow);
+}
+.achievement-card:hover, .achievement-card:focus {
+  box-shadow: var(--shadow-strong);
+  transform: translateY(-6px) scale(1.03);
+  outline: none;
+}
+
+/* =======================================================================
+   7) SUBJECT & TEACHER CARDS
+   ======================================================================= */
+.subject-tile {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border-radius: var(--radius-lg);
+  padding: 28px 12px;
+  text-align: center;
+  font-weight: 900;
+  color: var(--text-main);
+  box-shadow: var(--shadow-soft);
+  transition: transform var(--t-med), border-color var(--t-fast), box-shadow var(--t-med), color var(--t-fast);
+  border: 1.5px solid var(--ghost-yellow);
+  outline: 0;
+  font-size: 1.15rem;
+  display: block;
+}
+.subject-tile:link,
+.subject-tile:visited { color: var(--text-main); }
+.subject-tile:hover,
+.subject-tile:focus {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: var(--shadow-strong), 0 0 0 4px var(--ghost-yellow);
+  border-color: var(--yellow-main);
+  color: var(--red-main) !important;
+  outline: none;
+}
+
+.teacher-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px;
+  margin-top: 18px;
+}
+.teacher-card {
+  width: 270px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+  transition: transform var(--t-med), border-color var(--t-fast), box-shadow var(--t-med);
+  border: 1.5px solid var(--ghost-yellow);
+}
+.teacher-card:hover, .teacher-card:focus {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: var(--shadow-strong), 0 0 0 4px var(--ghost-yellow);
+  border-color: var(--yellow-main);
+  outline: none;
+}
+.teacher-card-img-wrap { width: 100%; height: 240px; overflow: hidden; }
+.teacher-card-img { width: 100%; height: 100%; object-fit: cover; }
+.teacher-card-name {
+  font-weight: 900;
+  padding: 14px 10px;
+  color: var(--red-main);
+  font-size: 1.2rem;
+}
+
+/* =======================================================================
+   8) TEACHER PROFILE — COVER (NO GAP)
+   ======================================================================= */
+.teacher-hero {
+  position: relative;
+  height: 350px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+  box-shadow: var(--shadow-soft);
+  margin-top: 0 !important;
+  top: calc(-1 * var(--nav-height));  /* Pull cover to touch navbar */
+  z-index: var(--z-hero);
+}
+.teacher-hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(120deg, rgba(249,198,0,.18), rgba(184,9,63,.10));
+}
+.teacher-hero-content {
+  position: absolute;
+  bottom: -72px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+.teacher-profile { text-align: center; margin-bottom: 50px; }
+.teacher-profile-img {
+  width: 160px; height: 160px; border-radius: 50%;
+  border: 5px solid var(--yellow-main);
+  object-fit: cover;
+  box-shadow: 0 0 0 4px var(--ghost-yellow), 0 10px 28px var(--ghost-red);
+}
+.teacher-profile-name {
+  font-size: 2.1rem;
+  font-weight: 800;
+  margin-top: 92px;
+  color: var(--red-main);
+}
+.teacher-qual {
+  font-style: italic;
+  font-size: 1.05rem;
+  color: #555;
+  margin-top: 2px;
+}
+.teacher-bio {
+  font-size: 1.08rem;
+  color: #333;
+  max-width: 800px;
+  margin: 10px auto 0;
+}
+
+/* Schedule table */
+.schedule-table {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  margin: 32px auto;
+  width: min(92%, 1100px);
+  border: 1.5px solid var(--ghost-yellow);
+}
+.schedule-table th, .schedule-table td {
+  text-align: center !important;
+  vertical-align: middle !important;
+  font-size: 1.08rem;
+  padding: 14px 8px;
+}
+.schedule-table th {
+  background: linear-gradient(90deg, var(--yellow-main), var(--red-main));
+  color: var(--white);
+  font-weight: 900;
+  border-bottom: 2px solid var(--yellow-light);
+}
+.schedule-table tbody tr:nth-child(odd) { background: rgba(0,0,0,.015); }
+
+/* =======================================================================
+   9) GALLERIES (Home & Teacher) — NO CROP/STRETCH
+   ======================================================================= */
+
+/* Shared scroller base */
+.gallery-scroll {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  padding: 6px 0 12px;
+  scroll-snap-type: x mandatory;
+  justify-content: center; /* center on desktop */
+  -webkit-overflow-scrolling: touch;
+}
+.gallery-scroll > * { scroll-snap-align: center; flex-shrink: 0; }
+.gallery-scroll::-webkit-scrollbar { height: 7px; }
+.gallery-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, var(--yellow-main), var(--red-main));
+  border-radius: 10px;
+}
+
+/* HOME GALLERY — no crop, larger */
+.home-gallery { margin-top: 0 !important; padding-top: 0 !important; }
+.home-gallery .gallery-scroll img {
+  height: auto;
+  width: auto;
+  max-height: 350px; /* desktop height */
+  max-width: clamp(180px, 26vw, 360px);
+  object-fit: contain;            /* ✅ never crop or stretch */
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.18);
+  background: transparent;        /* no white border feel */
+}
+
+
+/* Keep home images centered even with different ratios */
+.home-gallery .gallery-item { display: inline-flex; align-items: center; justify-content: center; }
+
+/* Tablet */
+@media (max-width: 992px) {
+  .home-gallery .gallery-scroll { justify-content: flex-start; }
+  .home-gallery .gallery-scroll img {
+    max-height: 180px;
+    max-width: clamp(170px, 40vw, 300px);
+  }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+  .home-gallery .gallery-scroll img {
+    max-height: 160px;
+    max-width: clamp(160px, 80vw, 300px);
+  }
+}
+
+/* TEACHER GALLERY — a bit bigger than home */
+.teacher-gallery img {
+  width: auto;
+  height: 350px;            /* ✅ same size as before */
+  object-fit: contain;      /* ✅ no stretch, no crop */
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+  transition: .28s ease;
+}
+
+/* tablet */
+@media (max-width: 992px) {
+  .teacher-gallery img {
+    height: 135px;
+  }
+}
+
+/* mobile */
+@media (max-width: 576px) {
+  .teacher-gallery img {
+    height: 115px;
+  }
+}
+
+
+
+/* Optional: Gallery arrow buttons (works for both galleries) */
+.gallery-nav {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 6px;
+}
+.gallery-btn {
+  border: none;
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-weight: 800;
+  background: linear-gradient(90deg, var(--yellow-main), var(--red-main));
+  color: #0C2340;
+  box-shadow: 0 4px 12px rgba(0,0,0,.12);
+  cursor: pointer;
+  transition: transform var(--t-fast), box-shadow var(--t-fast), filter var(--t-fast);
+}
+.gallery-btn:hover { filter: brightness(1.05); box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+.gallery-btn:active { transform: translateY(1px); }
+
+/* =======================================================================
+   10) LIGHTBOX POLISH (no white borders)
+   ======================================================================= */
+.lb-outerContainer { border-radius: 12px !important; }
+.lb-container { border: none !important; }
+.lb-image {
+  border-radius: 12px !important;
+  border: none !important;
+  background: transparent !important; /* removes white frame feel */
+}
+.lightboxOverlay { background: rgba(0,0,0,.85) !important; }
+
+/* =======================================================================
+   11) BUTTONS
+   ======================================================================= */
+.btn, button, input[type="submit"] {
+  background: linear-gradient(90deg, var(--yellow-main), var(--red-main));
+  color: var(--white);
+  font-weight: 800;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 28px;
+  font-size: 1.08rem;
+  box-shadow: 0 4px 16px var(--ghost-yellow);
+  transition: background var(--t-fast), color var(--t-fast), box-shadow var(--t-med), transform var(--t-fast);
+  cursor: pointer;
+  margin: 8px 0;
+}
+.btn:hover, button:hover, input[type="submit"]:hover,
+.btn:focus, button:focus, input[type="submit"]:focus {
+  background: linear-gradient(90deg, var(--red-main), var(--yellow-main));
+  color: var(--white);
+  box-shadow: 0 8px 32px var(--ghost-red);
+  transform: translateY(-1px);
+  outline: none;
+}
+.btn:active { transform: translateY(0); }
+.btn-outline-yellow {
+  background: transparent;
+  border: 2px solid var(--yellow-main);
+  color: var(--red-main);
+}
+.btn-outline-yellow:hover {
+  background: var(--yellow-main);
+  color: var(--white);
+}
+
+/* =======================================================================
+   12) FLOATING WHATSAPP
+   ======================================================================= */
+.float-wp {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999;
+}
+.float-wp-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  box-shadow: 0 6px 24px rgba(37,211,102,.25);
+  animation: pulse 2s infinite;
+  background: #25D366;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--white);
+}
+@keyframes pulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37,211,102,.4); }
+  70% { transform: scale(1.08); box-shadow: 0 0 0 16px rgba(37,211,102,0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+}
+
+/* =======================================================================
+   13) FOOTER (flat + smaller)
+   ======================================================================= */
+.footer {
+  background: linear-gradient(90deg, var(--red-main) 60%, var(--yellow-main) 100%);
+  color: var(--white);
+  text-align: center;
+  padding: 18px 0 14px 0;
+  margin-top: auto;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  border-radius: 0;
+  box-shadow: 0 -2px 16px var(--ghost-red);
+}
+.footer a {
+  color: var(--yellow-light);
+  font-weight: 700;
+  text-decoration: underline;
+  transition: color var(--t-fast), text-shadow var(--t-fast);
+}
+.footer a:hover, .footer a:focus { color: #ffffff; text-shadow: 0 1px 6px var(--ghost-yellow); }
+
+/* =======================================================================
+   14) FORMS (nice base)
+   ======================================================================= */
+input[type="text"], input[type="email"], input[type="tel"], input[type="password"],
+textarea, select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 2px solid rgba(0,0,0,.08);
+  background: var(--white);
+  transition: border-color var(--t-fast), box-shadow var(--t-fast);
+  outline: none;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: var(--yellow-main);
+  box-shadow: 0 0 0 4px var(--ghost-yellow);
+}
+label { font-weight: 700; margin-bottom: 6px; display: inline-block; }
+
+/* =======================================================================
+   15) TABLES (generic)
+   ======================================================================= */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0,0,0,.06);
+  background: var(--white);
+}
+.table th, .table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(0,0,0,.06);
+}
+.table thead th {
+  background: linear-gradient(90deg, var(--yellow-main), var(--red-main));
+  color: var(--white);
+  font-weight: 900;
+}
+.table tbody tr:hover { background: rgba(0,0,0,.03); }
+
+/* =======================================================================
+   16) ACCESSIBILITY / MISC
+   ======================================================================= */
+:focus-visible {
+  outline: 3px solid var(--yellow-main);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+::selection { background: var(--yellow-main); color: #0f0f0f; }
+hr {
+  border: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0,0,0,.08), transparent);
+  margin: 24px 0;
+}
+
+/* =======================================================================
+   17) RESPONSIVE TWEAKS
+   ======================================================================= */
+@media (max-width: 1199.98px) {
+  .navbar-brand { font-size: 1.8rem; }
+}
+@media (max-width: 991.98px) {
+  .section { padding: 28px 0; }
+}
+@media (max-width: 600px) {
+  .navbar-brand { font-size: 1.1rem !important; padding: 0 !important; line-height: 1.2 !important; }
+  .navbar-brand img { height: 32px !important; width: auto !important; }
+  .main-nav { padding: 6px 0 !important; }
+  .nav-link { margin-left: 10px !important; font-size: 0.9rem !important; padding: 4px 8px !important; }
+  .dropdown-item { font-size: 0.9rem !important; padding: 8px 10px !important; }
+  .lang-btn { font-size: 0.9rem !important; }
+  .navbar-toggler { padding: 4px !important; }
+  .navbar-toggler-icon { width: 22px !important; height: 22px !important; }
+  .teacher-card { width: 92%; margin-inline: auto; }
+  .teacher-profile-img { width: 140px; height: 140px; }
+  .hero-title { font-size: clamp(1.9rem, 8vw, 2.4rem); }
+}
+
+/* =======================================================================
+   18) REDUCED MOTION
+   ======================================================================= */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* =======================================================================
+   19) SCROLLBARS (WebKit)
+   ======================================================================= */
+*::-webkit-scrollbar { height: 10px; width: 10px; }
+*::-webkit-scrollbar-track { background: rgba(0,0,0,.05); border-radius: 10px; }
+*::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--yellow-main), var(--red-main));
+  border-radius: 10px;
+  border: 2px solid rgba(255,255,255,.6);
+}
+*::-webkit-scrollbar-thumb:hover { filter: brightness(1.05); }
+
+/* =======================================================================
+   20) UTILITIES (spacing, text, display, z, aspect…)
+   ======================================================================= */
+
+/* Spacing (m-*, p-*) */
+:root { --space-0:0; --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:20px; --space-6:24px; --space-7:28px; --space-8:32px; --space-10:40px; --space-12:48px; }
+[class*="m-0"]{margin:0!important} .m-1{margin:var(--space-1)!important} .m-2{margin:var(--space-2)!important} .m-3{margin:var(--space-3)!important} .m-4{margin:var(--space-4)!important} .m-5{margin:var(--space-5)!important} .m-6{margin:var(--space-6)!important} .m-8{margin:var(--space-8)!important}
+.mt-0{margin-top:0!important}.mt-1{margin-top:var(--space-1)!important}.mt-2{margin-top:var(--space-2)!important}.mt-3{margin-top:var(--space-3)!important}.mt-4{margin-top:var(--space-4)!important}.mt-5{margin-top:var(--space-5)!important}.mt-6{margin-top:var(--space-6)!important}.mt-8{margin-top:var(--space-8)!important}
+.mb-0{margin-bottom:0!important}.mb-1{margin-bottom:var(--space-1)!important}.mb-2{margin-bottom:var(--space-2)!important}.mb-3{margin-bottom:var(--space-3)!important}.mb-4{margin-bottom:var(--space-4)!important}.mb-5{margin-bottom:var(--space-5)!important}.mb-6{margin-bottom:var(--space-6)!important}.mb-8{margin-bottom:var(--space-8)!important}
+.ms-2{margin-left:var(--space-2)!important}.me-2{margin-right:var(--space-2)!important}
+.p-0{padding:0!important}.p-1{padding:var(--space-1)!important}.p-2{padding:var(--space-2)!important}.p-3{padding:var(--space-3)!important}.p-4{padding:var(--space-4)!important}.p-5{padding:var(--space-5)!important}.p-6{padding:var(--space-6)!important}
+.pt-0{padding-top:0!important}.pb-0{padding-bottom:0!important}.ps-2{padding-left:var(--space-2)!important}.pe-2{padding-right:var(--space-2)!important}
+
+/* Text */
+.text-center{text-align:center!important}.text-start{text-align:left!important}.text-end{text-align:right!important}
+.text-uppercase{text-transform:uppercase}.text-capitalize{text-transform:capitalize}
+.fw-700{font-weight:700}.fw-800{font-weight:800}.fw-900{font-weight:900}
+.fs-12{font-size:12px}.fs-14{font-size:14px}.fs-16{font-size:16px}.fs-18{font-size:18px}.fs-20{font-size:20px}.fs-24{font-size:24px}.fs-28{font-size:28px}.fs-32{font-size:32px}
+
+/* Display & Flex */
+.d-flex{display:flex!important}.d-grid{display:grid!important}.d-none{display:none!important}.d-block{display:block!important}.d-inline{display:inline!important}.d-inline-block{display:inline-block!important}
+.flex-center{display:flex;align-items:center;justify-content:center}
+.flex-col{display:flex;flex-direction:column}
+.flex-wrap{flex-wrap:wrap}
+.justify-between{justify-content:space-between}
+.gap-2{gap:var(--space-2)}.gap-3{gap:var(--space-3)}.gap-4{gap:var(--space-4)}.gap-6{gap:var(--space-6)}.gap-8{gap:var(--space-8)}
+
+/* Grid helpers */
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+@media(max-width:991.98px){.grid-4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:575.98px){.grid-3,.grid-2,.grid-4{grid-template-columns:1fr}}
+
+/* Visibility */
+.visible{visibility:visible}.invisible{visibility:hidden}
+
+/* Z */
+.z-1{z-index:1}.z-10{z-index:10}.z-100{z-index:100}.z-1000{z-index:1000}
+
+/* Aspect ratios */
+.ratio{position:relative;width:100%}
+.ratio::before{content:"";display:block}
+.ratio-16x9::before{padding-top:56.25%}
+.ratio-4x3::before{padding-top:75%}
+.ratio-1x1::before{padding-top:100%}
+.ratio > *{position:absolute;inset:0}
+
+/* Image helpers */
+.img-cover{width:100%;height:100%;object-fit:cover}
+.img-contain{width:100%;height:100%;object-fit:contain}
+.rounded{border-radius:12px}.rounded-lg{border-radius:18px}.rounded-xl{border-radius:32px}
+
+/* Shadows & borders */
+.shadow-soft{box-shadow:var(--shadow-soft)}
+.shadow-strong{box-shadow:var(--shadow-strong)}
+.border{border:1px solid rgba(0,0,0,.1)}
+.border-yellow{border:2px solid var(--yellow-main)}
+.border-crimson{border:2px solid var(--red-main)}
+
+/* Colors */
+.bg-white{background:#fff}.bg-soft{background:var(--bg-soft)}
+.text-yellow{color:var(--yellow-main)}.text-crimson{color:var(--red-main)}
+.bg-yellow{background:var(--yellow-main);color:#fff}.bg-crimson{background:var(--red-main);color:#fff}
+
+/* Gradients */
+.bg-grad-brand{background:linear-gradient(90deg,var(--yellow-main),var(--red-main));color:#fff}
+
+/* Lists */
+.list-unstyled{list-style:none;padding-left:0;margin:0}
+.list-inline{list-style:none;padding-left:0;margin:0;display:flex;gap:12px}
+
+/* =======================================================================
+   21) COMPONENTS: Alerts / Badges / Cards / Tabs / Pills / Progress
+   ======================================================================= */
+.alert{
+  padding:12px 16px;border-radius:12px;margin:10px 0;font-weight:700
+}
+.alert-yellow{background:rgba(244,180,0,.12);border:2px solid var(--yellow-main);color:#6a4a00}
+.alert-crimson{background:rgba(184,9,63,.10);border:2px solid var(--red-main);color:#5c0428}
+
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;font-weight:800}
+.badge-yellow{background:var(--yellow-main);color:#fff}
+.badge-crimson{background:var(--red-main);color:#fff}
+
+.card{
+  background:var(--glass-bg);
+  backdrop-filter:var(--glass-blur);
+  border:1.5px solid var(--ghost-yellow);
+  box-shadow:var(--shadow-soft);
+  border-radius:18px;padding:18px
+}
+
+.tabs{display:flex;gap:8px;border-bottom:2px solid rgba(0,0,0,.08);margin-bottom:12px}
+.tab{padding:8px 14px;border-radius:10px 10px 0 0;font-weight:800;cursor:pointer}
+.tab.active{background:var(--white);border:2px solid rgba(0,0,0,.08);border-bottom:none}
+
+.pill{padding:8px 12px;border-radius:999px;border:2px solid rgba(0,0,0,.08);font-weight:700}
+.pill.active{border-color:var(--yellow-main);box-shadow:0 0 0 4px var(--ghost-yellow)}
+
+.progress{height:10px;border-radius:999px;background:rgba(0,0,0,.08);overflow:hidden}
+.progress > div{height:100%;background:linear-gradient(90deg,var(--yellow-main),var(--red-main))}
+
+/* =======================================================================
+   22) TOOLTIP (pure CSS)
+   ======================================================================= */
+.tooltip{position:relative;cursor:help}
+.tooltip:hover::after{
+  content:attr(data-tip);
+  position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);
+  background:#111;color:#fff;padding:6px 10px;border-radius:8px;white-space:nowrap;font-size:12px;
+  box-shadow:0 6px 16px rgba(0,0,0,.25);z-index:100;
+}
+.tooltip:hover::before{
+  content:"";position:absolute;bottom:100%;left:50%;transform:translateX(-50%);
+  border:6px solid transparent;border-top-color:#111;
+}
+
+/* =======================================================================
+   23) ACCORDION (pure CSS)
+   ======================================================================= */
+.accordion{border-radius:12px;overflow:hidden;border:1px solid rgba(0,0,0,.08)}
+.accordion-item + .accordion-item{border-top:1px solid rgba(0,0,0,.08)}
+.accordion-header{margin:0}
+.accordion-toggle{appearance:none;-webkit-appearance:none;width:100%;text-align:left;background:#fff;border:0;padding:14px 16px;font-weight:800;cursor:pointer}
+.accordion-toggle:focus{outline:3px solid var(--yellow-main)}
+.accordion-content{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.accordion-toggle:checked + .accordion-content{max-height:320px}
+
+/* =======================================================================
+   24) BREADCRUMBS / PAGINATION
+   ======================================================================= */
+.breadcrumb{display:flex;gap:10px;align-items:center;font-weight:700}
+.breadcrumb a{color:var(--red-main)}
+.breadcrumb .sep{opacity:.5}
+
+.pagination{display:flex;gap:8px;align-items:center}
+.page-link{
+  padding:8px 12px;border-radius:10px;border:2px solid rgba(0,0,0,.1);background:#fff;font-weight:800
+}
+.page-link.active{border-color:var(--yellow-main);box-shadow:0 0 0 4px var(--ghost-yellow)}
+
+/* =======================================================================
+   25) SKELETON LOADER
+   ======================================================================= */
+.skeleton{
+  background:linear-gradient(90deg, rgba(0,0,0,.06), rgba(0,0,0,.12), rgba(0,0,0,.06));
+  background-size:200% 100%;
+  animation:sheen 1.2s linear infinite;
+  border-radius:10px;
+}
+@keyframes sheen{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+/* =======================================================================
+   26) MODAL (lightweight, CSS only structure-ready)
+   ======================================================================= */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:1200}
+.modal.active{display:flex}
+.modal-card{width:min(92vw,720px);background:#fff;border-radius:16px;box-shadow:0 16px 48px rgba(0,0,0,.25);padding:18px}
+
+/* =======================================================================
+   27) PRINT
+   ======================================================================= */
+@media print {
+  .main-nav, .footer, .float-wp { display: none !important; }
+  a { text-decoration: underline; color: #000 !important; }
+  body { background: #fff; }
+}
+
+/* =======================================================================
+   28) LIGHT ANIMATIONS (subtle, premium)
+   ======================================================================= */
+.reveal { opacity: 0; transform: translateY(18px); transition: .6s ease-out; }
+.reveal.show { opacity: 1; transform: translateY(0); }
+@keyframes float-hover {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+  100% { transform: translateY(0); }
+}
+.subject-tile, .benefit-item, .teacher-card, .achievement-card {
+  animation: float-hover 6s ease-in-out infinite;
+}
+
+/* =======================================================================
+   29) HARDENING — FINAL NO-GAP ENFORCERS
+   ======================================================================= */
+
+/* Remove any spacing between navbar & hero/cover globally */
+body, main, .hero, #heroCarousel, .teacher-hero {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* Pull hero & teacher cover directly under sticky navbar */
+.hero, #heroCarousel, .teacher-hero {
+  position: relative;
+  top: calc(-1 * var(--nav-height));
+}
+
+/* Carousel takes full height and touches navbar */
+.hero .carousel-inner,
+.hero .carousel-item,
+.hero-bg {
+  height: 75vh; /* adjust if needed */
+}
+
+/* Prevent unwanted outer spacing from Bootstrap utility classes */
+main.pt-5, .pt-5 { padding-top: 0 !important; }
+
+/* In case any containers add margin-top by default */
+.container, .container-fluid, .row { margin-top: 0 !important; }
+
+/* If a page adds a top spacer, neutralize it */
+.spacer-top, .top-gap, .mt-hero { height: 0 !important; margin: 0 !important; padding: 0 !important; }
+

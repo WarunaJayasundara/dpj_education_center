@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container my-5">
+  <h3 class="section-title">{{ 'All Subjects' if lang=='en' else 'සියලු විෂයන්' }}</h3>
+
+  <div class="row g-4 mt-2">
+    {% for s in SUBJECTS %}
+    <div class="col-sm-6 col-lg-4">
+      <a href="{{ url_for('subject_page', slug=s.slug) }}" class="subject-tile d-block">
+        {{ s['name_' + lang] }}
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock %}
