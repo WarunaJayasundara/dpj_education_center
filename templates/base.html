@@ -24,20 +24,27 @@
 <nav class="navbar navbar-expand-lg main-nav fixed-top">
   <div class="container">
     <a class="navbar-brand d-flex align-items-center" href="{{ url_for('home') }}">
-      <img src="{{ url_for('static', filename='img/logo/logo.jpg') }}" height="44" class="me-2" alt="logo">
+      <img src="{{ url_for('static', filename='img/logo/logo.jpg') }}" class="me-2" alt="logo" style="height:44px; border-radius:8px;">
       <span>{{ SITE.name[lang] }}</span>
     </a>
 
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+    <!-- Drawer Button -->
+    <button class="navbar-toggler" type="button" aria-label="Menu">
       <span class="navbar-toggler-icon"></span>
     </button>
 
-    <div id="nav" class="collapse navbar-collapse justify-content-end">
+    <!-- Drawer Menu -->
+    <div id="nav" class="navbar-collapse collapse justify-content-end">
       <ul class="navbar-nav align-items-center">
-        <li class="nav-item"><a class="nav-link" href="{{ url_for('home') }}">{{ 'Home' if lang=='en' else 'මුල් පිටුව' }}</a></li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('home') }}">{{ 'Home' if lang=='en' else 'මුල් පිටුව' }}</a>
+        </li>
 
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown">{{ 'Subjects' if lang=='en' else 'විෂයන්' }}</a>
+          <a class="nav-link dropdown-toggle" href="#" role="button">
+            {{ 'Subjects' if lang=='en' else 'විෂයන්' }}
+          </a>
           <ul class="dropdown-menu">
             {% for s in SUBJECTS %}
               <li><a class="dropdown-item" href="{{ url_for('subject_page', slug=s.slug) }}">{{ s['name_'+lang] }}</a></li>
@@ -47,57 +54,93 @@
           </ul>
         </li>
 
-        <li class="nav-item"><a class="nav-link" href="{{ url_for('contact') }}">{{ 'Contact' if lang=='en' else 'සම්බන්ධවන්න' }}</a></li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('contact') }}">{{ 'Contact' if lang=='en' else 'සම්බන්ධවන්න' }}</a>
+        </li>
 
-        <!-- Language Switch -->
-        <li class="nav-item ms-2"><a class="nav-link lang-btn" href="{{ url_for('switch_language', code='si') }}">සිං</a></li>
-        <li class="nav-item"><a class="nav-link lang-btn" href="{{ url_for('switch_language', code='en') }}">EN</a></li>
+        <li class="nav-item ms-2"><a class="nav-link" href="{{ url_for('switch_language', code='si') }}">සිං</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('switch_language', code='en') }}">EN</a></li>
+
       </ul>
     </div>
   </div>
 </nav>
 
-<main class="pt-5 mt-4">
+<main>
   {% block content %}{% endblock %}
 </main>
 
-<!-- Global Floating WhatsApp -->
+<!-- WhatsApp Floating -->
 <a href="https://wa.me/94{{ CONTACT.phone|replace(' ','')|replace('-','') }}" class="float-wp" title="Chat Now">
   <img src="{{ url_for('static', filename='img/icons/whatsapp.png') }}" class="float-wp-icon" alt="WhatsApp">
 </a>
 
 <footer class="footer text-center py-3">
-  © DPJ Education Center — All Rights Reserved.
+  © DPJ Education Center — All Rights Reserved 2025.
 </footer>
 
 <!-- JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-<!-- Lightbox JS -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox-plus-jquery.min.js"></script>
+
 <script>
 lightbox.option({
-  'resizeDuration': 200,
-  'wrapAround': true,
-  'alwaysShowNavOnTouchDevices': true
+  resizeDuration: 200,
+  wrapAround: true,
+  alwaysShowNavOnTouchDevices: true
 });
 </script>
 
+<!-- ✅ Drawer + Mobile Dropdown Fix -->
+<script>
+const toggler = document.querySelector('.navbar-toggler');
+const menu = document.querySelector('.navbar-collapse');
+
+// Drawer toggle
+toggler.addEventListener('click', () => {
+  menu.classList.toggle('show');
+});
+
+// Close drawer when clicking outside
+document.addEventListener('click', (e) => {
+  if (!menu.contains(e.target) && !toggler.contains(e.target)) {
+    menu.classList.remove('show');
+  }
+});
+
+// Close drawer after clicking normal links
+document.querySelectorAll('.navbar-nav .nav-link:not(.dropdown-toggle)').forEach(link => {
+  link.addEventListener('click', () => menu.classList.remove('show'));
+});
+
+// ✅ MOBILE DROPDOWN FIX — open on first tap
+document.querySelectorAll('.nav-item.dropdown').forEach(item => {
+  const toggle = item.querySelector('.dropdown-toggle');
+  const drop = item.querySelector('.dropdown-menu');
+
+  toggle.addEventListener('click', function(e) {
+    if (window.innerWidth < 992) {
+      e.preventDefault();
+      e.stopPropagation();
+
+      // close other dropdowns
+      document.querySelectorAll('.dropdown-menu.show').forEach(open => {
+        if (open !== drop) open.classList.remove('show');
+      });
+
+      drop.classList.toggle('show');
+    }
+  });
+});
+</script>
+
+<!-- ✅ Gallery Scroll -->
 <script>
 function scrollGallery(selector, amount) {
-  const box = document.querySelector(selector);
-  if (box) box.scrollBy({ left: amount, behavior: "smooth" });
+  const el = document.querySelector(selector);
+  if (el) el.scrollBy({ left: amount, behavior: 'smooth' });
 }
 </script>
-
-<script>
-document.querySelector('.navbar-toggler')
-  ?.addEventListener('click', () =>
-    document.querySelector('.navbar-collapse')?.classList.toggle('show')
-  );
-</script>
-
-<script src="{{ url_for('static', filename='js/main.js') }}"></script>
 
 </body>
 </html>

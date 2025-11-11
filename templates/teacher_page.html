@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
 
-<!-- TEACHER COVER SECTION -->
+<!-- TEACHER COVER -->
 <div class="teacher-hero" style="background-image:url('{{ url_for('static', filename='img/teachers/covers/' + teacher.cover) }}')">
   <div class="teacher-hero-overlay"></div>
   <div class="teacher-hero-content">
@@ -12,60 +12,54 @@
 <!-- TEACHER INFO -->
 <div class="container text-center mt-5 pt-4 teacher-profile">
   <h2 class="teacher-profile-name">{{ teacher['name_' + lang] }}</h2>
-  {% if teacher.get('classes_' + lang) %}
-  <p class="teacher-qual" style="font-weight:800; color:#E53935;">{{ teacher['classes_' + lang] }}</p>
-  {% endif %}
   <p class="teacher-qual">{{ teacher['qual_' + lang] }}</p>
   <p class="teacher-bio">{{ teacher['bio_' + lang] }}</p>
 </div>
 
-<!-- CLASS SCHEDULE -->
+<!-- ✅ GRADE CARDS (INSTEAD OF SCHEDULE) -->
 <div class="container my-5">
-  <h3 class="section-title">{{ 'Class Schedule' if lang=='en' else 'පන්ති කාලසටහන' }}</h3>
-  <table class="table schedule-table">
-    <tbody>
-      {% for g, d, t in teacher.schedule %}
-      <tr>
-        <td>{{ g }}</td>
-        <td>{{ d }}</td>
-        <td>{{ t }}</td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
+  <h3 class="section-title">{{ 'Classes Available' if lang=='en' else 'පංති පවත්වන ශ්‍රේණි' }}</h3>
+
+  <div class="grade-grid">
+    {% for gr in teacher['grades_' + lang] %}
+    <div class="grade-card">{{ gr }}</div>
+    {% endfor %}
+  </div>
 </div>
 
-<!-- TEACHER GALLERY -->
+<!-- ✅ CONTACT DPJ EDUCATION CENTER -->
+<div class="container text-center my-4 contact-center">
+  <h3 class="section-title">{{ 'Class Enrollment / Contact' if lang=='en' else 'පන්ති සඳහා සම්බන්ධ වන්න' }}</h3>
+  <p class="center-subtext">{{ SITE.name[lang] }}</p>
+  <div class="contact-buttons">
+    <a href="tel:{{ CONTACT.phone|replace(' ','') }}" class="contact-btn">{{ CONTACT.phone }}</a>
+    <a href="https://wa.me/94{{ CONTACT.phone|replace(' ','')|replace('-','') }}" class="contact-btn">WhatsApp</a>
+  </div>
+</div>
+
+
+
+<!-- GALLERY -->
 {% if teacher.gallery %}
 <div class="container my-5 teacher-gallery-wrap">
   <h3 class="section-title">
-    {{ 'Class Memories' if lang=='en' else 'පන්ති මතක' }}
+    {{ 'Teacher Gallery' if lang=='en' else 'Teacher Gallery' }}
   </h3>
 
   <div id="TEACHER_SCROLL" class="gallery-scroll teacher-gallery">
     {% for img in teacher.gallery %}
     <a href="{{ url_for('static', filename='img/teachers/gallery/' + teacher.slug + '/' + img) }}"
-       data-lightbox="{{ teacher.slug }}-gallery" data-title="{{ teacher['name_' + lang] }}">
-      <img src="{{ url_for('static', filename='img/teachers/gallery/' + teacher.slug + '/' + img) }}"
-           class="gallery-photo" alt="Gallery Image">
+       data-lightbox="{{ teacher.slug }}-gallery">
+      <img src="{{ url_for('static', filename='img/teachers/gallery/' + teacher.slug + '/' + img) }}" alt="">
     </a>
     {% endfor %}
   </div>
 
-  <!-- Scroll Buttons -->
   <div class="gallery-nav">
     <button class="gallery-btn" onclick="scrollGallery('#TEACHER_SCROLL', -320)">‹</button>
     <button class="gallery-btn" onclick="scrollGallery('#TEACHER_SCROLL', 320)">›</button>
   </div>
 </div>
 {% endif %}
-
-
-
-
-<!-- WHATSAPP FLOATING ICON -->
-<a href="https://wa.me/94{{ teacher.phone|replace(' ','')|replace('-','') }}" class="float-wp" title="Chat on WhatsApp">
-  <img src="{{ url_for('static', filename='img/icons/whatsapp.png') }}" class="float-wp-icon" alt="WhatsApp">
-</a>
 
 {% endblock %}

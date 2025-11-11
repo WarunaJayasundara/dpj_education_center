@@ -6,14 +6,28 @@
 
   <div class="teacher-grid">
     {% for t in subject.teachers %}
-    <a href="{{ url_for('teacher_page', slug=t.slug) }}" class="teacher-card">
-      <div class="teacher-card-img-wrap">
-        <img class="teacher-card-img" src="{{ url_for('static', filename='img/teachers/' + t.photo) }}" alt="">
-      </div>
+    <div class="teacher-card">
+
+      <!-- Teacher Image -->
+      <a href="{{ url_for('teacher_page', slug=t.slug) }}" class="teacher-img-link">
+        <div class="teacher-card-img-wrap">
+          <img class="teacher-card-img" src="{{ url_for('static', filename='img/teachers/' + t.photo) }}" alt="">
+        </div>
+      </a>
+
+      <!-- Name -->
       <div class="teacher-card-name">
         {{ t['name_' + lang] }}
       </div>
-    </a>
+
+      <!-- ✅ Button stays aligned perfectly bottom -->
+      <div class="teacher-card-footer">
+        <a href="{{ url_for('teacher_page', slug=t.slug) }}" class="view-profile-btn">
+          {{ 'View Profile' if lang=='en' else 'විමසීම්' }}
+        </a>
+      </div>
+
+    </div>
     {% endfor %}
   </div>
 </div>
